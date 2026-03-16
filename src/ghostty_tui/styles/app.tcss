@@ -1,0 +1,954 @@
+/* ============================================================================
+   GHOSTTY SETTINGS TUI - DRACULA THEME
+   A modern, sophisticated dark theme inspired by Dracula
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   COLOR PALETTE
+   ---------------------------------------------------------------------------- */
+* {
+    /* Base colors */
+    background: #282a36;
+    color: #f8f8f2;
+
+    /* Semantic colors */
+    scrollbar-background: #282a36;
+    scrollbar-color: #44475a;
+    scrollbar-color-hover: #6272a4;
+    scrollbar-color-active: #bd93f9;
+}
+
+/* ----------------------------------------------------------------------------
+   MAIN LAYOUT
+   ---------------------------------------------------------------------------- */
+Screen {
+    background: #282a36;
+    overflow-y: hidden;
+}
+
+/* Size warning overlay */
+#size-warning {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: #282a36;
+}
+
+#size-warning-text {
+    width: auto;
+    height: auto;
+    padding: 2 4;
+    background: #44475a;
+    border: double #ff5555;
+    color: #ff5555;
+    text-align: center;
+    text-style: bold;
+}
+
+#main-container {
+    layout: horizontal;
+    height: 100%;
+    background: #282a36;
+}
+
+#sidebar {
+    width: 28;
+    min-width: 20;
+    max-width: 35;
+    height: 100%;
+    background: #21222c;
+    border-right: tall #44475a;
+    overflow-y: auto;
+}
+
+#option-panel {
+    width: 1fr;
+    min-width: 30;
+    height: 100%;
+    padding: 1 2;
+    overflow-y: auto;
+    background: #282a36;
+}
+
+/* ----------------------------------------------------------------------------
+   HEADER & FOOTER
+   ---------------------------------------------------------------------------- */
+Header {
+    dock: top;
+    height: 1;
+    background: #bd93f9;
+    color: #282a36;
+}
+
+/* Hide the system menu icon in the header */
+HeaderIcon {
+    display: none;
+}
+
+HeaderTitle {
+    color: #282a36;
+    text-style: bold;
+    content-align: center middle;
+    width: 100%;
+}
+
+Footer {
+    dock: bottom;
+    height: 1;
+    background: #44475a;
+    color: #6272a4;
+}
+
+Footer > .footer-key {
+    background: #44475a;
+    color: #f8f8f2;
+    padding: 0 1;
+    margin: 0 1;
+    text-style: bold;
+}
+
+/* Custom footer with status bar */
+#custom-footer {
+    dock: bottom;
+    height: 1;
+    width: 100%;
+    background: #44475a;
+    layout: horizontal;
+}
+
+#custom-footer Footer {
+    width: 1fr;
+    height: 1;
+    dock: none;
+}
+
+#status-label {
+    width: auto;
+    height: 1;
+    content-align: right middle;
+    padding: 0 2;
+    background: #44475a;
+}
+
+/* Status message severity colors */
+#status-label.status-info {
+    color: #bd93f9;
+    background: #332d41;
+}
+
+#status-label.status-success {
+    color: #50fa7b;
+    background: #263129;
+}
+
+#status-label.status-warning {
+    color: #ffb86c;
+    background: #3d3124;
+}
+
+#status-label.status-error {
+    color: #ff5555;
+    background: #3d2328;
+}
+
+/* ----------------------------------------------------------------------------
+   SIDEBAR COMPONENTS
+   ---------------------------------------------------------------------------- */
+#category-list {
+    width: 100%;
+    height: 1fr;
+    margin: 1 0 0 0;
+    padding: 0;
+    overflow-y: auto;
+    background: transparent;
+}
+
+CategoryListView {
+    width: 100%;
+    height: 1fr;
+    background: transparent;
+}
+
+/* List items */
+ListItem {
+    height: auto;
+    padding: 1 2;
+    background: transparent;
+    color: #f8f8f2;
+    border-left: wide transparent;
+}
+
+ListItem:hover {
+    background: #44475a;
+    color: #f8f8f2;
+    border-left: wide #6272a4;
+}
+
+/* Highlighted item (keyboard cursor position) */
+ListView > ListItem.-highlight,
+CategoryListView > ListItem.-highlight {
+    background: #44475a;
+    color: #f8f8f2;
+    border-left: wide #6272a4;
+}
+
+ListView:focus > ListItem.-highlight,
+CategoryListView:focus > ListItem.-highlight {
+    background: #6272a4;
+    color: #f8f8f2;
+    text-style: bold;
+    border-left: wide #8be9fd;
+}
+
+ListItem.-selected {
+    background: #44475a;
+    color: #bd93f9;
+    text-style: bold;
+    border-left: wide #bd93f9;
+}
+
+ListItem.-selected:hover {
+    background: #44475a;
+    color: #8be9fd;
+    border-left: wide #8be9fd;
+}
+
+/* Selected AND highlighted */
+ListView:focus > ListItem.-selected.-highlight,
+CategoryListView:focus > ListItem.-selected.-highlight {
+    background: #6272a4;
+    color: #8be9fd;
+    text-style: bold;
+    border-left: wide #50fa7b;
+}
+
+/* Category count badge */
+.category-count {
+    color: #6272a4;
+    text-style: italic;
+}
+
+/* ----------------------------------------------------------------------------
+   OPTION WIDGETS - BASE STYLES
+   ---------------------------------------------------------------------------- */
+.option-widget {
+    height: auto;
+    margin: 0 0 1 0;
+    padding: 1 2;
+    background: #44475a;
+    border: tall #44475a;
+}
+
+.option-widget:focus-within {
+    border: tall #bd93f9;
+    background: #383a4a;
+}
+
+.option-widget.modified {
+    border-left: wide #ffb86c;
+}
+
+/* Option labels */
+.option-label {
+    color: #f8f8f2;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+.option-widget .label {
+    color: #f8f8f2;
+    text-style: bold;
+}
+
+/* Help text */
+.help-text {
+    color: #6272a4;
+    text-style: italic;
+    margin-top: 1;
+}
+
+.option-description {
+    color: #6272a4;
+    text-style: italic;
+    margin: 1 0;
+}
+
+/* Modified indicator */
+.modified-indicator {
+    color: #ffb86c;
+    text-style: bold;
+    background: #3d3124;
+    padding: 0 1;
+    margin-left: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   INTERACTIVE WIDGETS IN OPTION CONTAINERS
+   ---------------------------------------------------------------------------- */
+
+/* Switch widgets inside option containers */
+.option-container Switch {
+    width: auto;
+    height: 3;
+    margin: 1 0;
+    background: #44475a;
+}
+
+.option-container Switch.-on {
+    background: #50fa7b;
+}
+
+.option-container Switch:focus {
+    background: #6272a4;
+}
+
+.option-container Switch.-on:focus {
+    background: #a9dc76;
+}
+
+/* Input widgets inside option containers */
+.option-container Input {
+    width: 100%;
+    height: 3;
+    margin: 1 0;
+    background: #282a36;
+    border: tall #44475a;
+    padding: 0 1;
+    color: #f8f8f2;
+}
+
+.option-container Input:focus {
+    border: tall #bd93f9;
+    background: #383a4a;
+}
+
+/* Select widgets inside option containers */
+.option-container Select {
+    width: 100%;
+    height: auto;
+    min-height: 3;
+    margin: 1 0;
+    background: #282a36;
+    border: tall #44475a;
+}
+
+.option-container Select:focus {
+    border: tall #bd93f9;
+    background: #383a4a;
+}
+
+.option-container Select > SelectCurrent {
+    background: #282a36;
+    color: #f8f8f2;
+    height: auto;
+    min-height: 1;
+    padding: 0 1;
+}
+
+.option-container Select > SelectCurrent.-has-value {
+    color: #f8f8f2;
+}
+
+.option-container Select:focus > SelectCurrent {
+    background: #383a4a;
+}
+
+/* Select dropdown overlay */
+Select SelectOverlay {
+    background: #44475a;
+    border: solid #bd93f9;
+}
+
+Select OptionList {
+    background: #44475a;
+    padding: 0;
+}
+
+Select OptionList > .option-list--option {
+    padding: 0 1;
+    color: #f8f8f2;
+}
+
+Select OptionList > .option-list--option-highlighted {
+    background: #6272a4;
+    color: #f8f8f2;
+}
+
+Select OptionList > .option-list--option-hover {
+    background: #44475a;
+    color: #8be9fd;
+}
+
+/* ----------------------------------------------------------------------------
+   SPECIFIC OPTION TYPES
+   ---------------------------------------------------------------------------- */
+
+/* Toggle/Switch widgets */
+OptionToggle {
+    height: auto;
+    margin: 0 0 1 0;
+    padding: 1 2;
+    background: #44475a;
+    border: tall #44475a;
+}
+
+OptionToggle:focus-within {
+    border: tall #bd93f9;
+}
+
+OptionToggle Switch {
+    background: #44475a;
+}
+
+OptionToggle Switch.-on {
+    background: #50fa7b;
+}
+
+OptionToggle Switch:focus {
+    background: #6272a4;
+}
+
+OptionToggle Switch.-on:focus {
+    background: #a9dc76;
+}
+
+/* Input widgets */
+OptionInput {
+    height: auto;
+    margin: 0 0 1 0;
+    padding: 1 2;
+    background: #44475a;
+    border: tall #44475a;
+}
+
+OptionInput:focus-within {
+    border: tall #bd93f9;
+}
+
+OptionInput Input {
+    width: 100%;
+    height: 3;
+    background: #282a36;
+    border: tall #44475a;
+    padding: 0 1;
+    color: #f8f8f2;
+}
+
+OptionInput Input:focus {
+    border: tall #bd93f9;
+    background: #383a4a;
+}
+
+/* Select/dropdown widgets */
+OptionSelect {
+    height: auto;
+    margin: 0 0 1 0;
+    padding: 1 2;
+    background: #44475a;
+    border: tall #44475a;
+}
+
+OptionSelect:focus-within {
+    border: tall #bd93f9;
+}
+
+OptionSelect Select {
+    width: 100%;
+    height: 3;
+    background: #282a36;
+    border: tall #44475a;
+    padding: 0 1;
+}
+
+OptionSelect Select:focus {
+    border: tall #bd93f9;
+    background: #383a4a;
+}
+
+/* ----------------------------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------------------------- */
+Button {
+    height: 3;
+    min-width: 16;
+    background: #44475a;
+    color: #f8f8f2;
+    border: tall #44475a;
+    text-style: bold;
+    padding: 0 2;
+}
+
+Button:hover {
+    background: #44475a;
+    border: tall #6272a4;
+    color: #8be9fd;
+}
+
+Button:focus {
+    background: #383a4a;
+    border: tall #bd93f9;
+    text-style: bold;
+}
+
+Button.-primary {
+    background: #bd93f9;
+    color: #282a36;
+    border: none;
+}
+
+Button.-primary:hover {
+    background: #d5b3ff;
+}
+
+Button.-primary:focus {
+    background: #a070d9;
+    border: tall #f8f8f2;
+}
+
+Button.-success {
+    background: #50fa7b;
+    color: #282a36;
+    border: none;
+}
+
+Button.-success:hover {
+    background: #6ffb93;
+}
+
+Button.-danger {
+    background: #ff5555;
+    color: #282a36;
+    border: none;
+}
+
+Button.-danger:hover {
+    background: #ff6e6e;
+}
+
+/* ----------------------------------------------------------------------------
+   MODALS & DIALOGS
+   ---------------------------------------------------------------------------- */
+.modal-overlay {
+    background: #000000 60%;
+    layer: overlay;
+    align: center middle;
+}
+
+.modal-dialog {
+    width: 60;
+    height: auto;
+    max-height: 80%;
+    background: #282a36;
+    border: heavy #bd93f9;
+    padding: 2;
+}
+
+.modal-header {
+    height: 3;
+    background: #bd93f9;
+    color: #282a36;
+    text-style: bold;
+    padding: 1 2;
+    margin: -2 -2 2 -2;
+}
+
+.modal-content {
+    height: auto;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    height: auto;
+    margin-top: 2;
+    align-horizontal: right;
+}
+
+/* ----------------------------------------------------------------------------
+   WELCOME SCREEN
+   ---------------------------------------------------------------------------- */
+.welcome-title {
+    width: 100%;
+    height: auto;
+    color: #bd93f9;
+    text-style: bold;
+    text-align: center;
+    padding: 2 0 1 0;
+}
+
+.welcome-subtitle {
+    width: 100%;
+    height: auto;
+    color: #6272a4;
+    text-align: center;
+    padding: 0 0 2 0;
+}
+
+.welcome-section {
+    width: 100%;
+    height: auto;
+    color: #ff79c6;
+    text-style: bold;
+    padding: 1 0 0 2;
+}
+
+.welcome-text {
+    width: 100%;
+    height: auto;
+    color: #f8f8f2;
+    padding: 0 0 0 4;
+}
+
+.welcome-path {
+    width: 100%;
+    height: auto;
+    color: #8be9fd;
+    padding: 0 0 0 4;
+}
+
+/* ----------------------------------------------------------------------------
+   SAVE PREVIEW SCREEN
+   ---------------------------------------------------------------------------- */
+.save-title {
+    width: 100%;
+    height: auto;
+    color: #50fa7b;
+    text-style: bold;
+    text-align: center;
+    padding: 2 0 1 0;
+}
+
+.save-section {
+    width: 100%;
+    height: auto;
+    color: #ff79c6;
+    text-style: bold;
+    padding: 1 0 0 2;
+}
+
+.save-modified-item {
+    width: 100%;
+    height: auto;
+    color: #ffb86c;
+    padding: 0 0 0 4;
+}
+
+.save-no-changes {
+    width: 100%;
+    height: auto;
+    color: #6272a4;
+    text-style: italic;
+    padding: 1 0 0 4;
+}
+
+.save-path {
+    width: 100%;
+    height: auto;
+    color: #8be9fd;
+    padding: 0 0 0 4;
+}
+
+.save-preview-container {
+    width: 100%;
+    height: auto;
+    max-height: 20;
+    margin: 1 2;
+    padding: 1;
+    background: #21222c;
+    border: solid #44475a;
+    overflow-y: auto;
+}
+
+.save-preview-content {
+    width: 100%;
+    height: auto;
+    color: #f8f8f2;
+}
+
+.save-preview-empty {
+    width: 100%;
+    height: auto;
+    color: #6272a4;
+    text-style: italic;
+}
+
+.save-buttons {
+    width: 100%;
+    height: auto;
+    padding: 2;
+    align: center middle;
+}
+
+.save-buttons Button {
+    width: 100%;
+    margin: 0 0 1 0;
+}
+
+/* ----------------------------------------------------------------------------
+   HELP SCREEN
+   ---------------------------------------------------------------------------- */
+#help-screen {
+    align: center middle;
+    background: #000000 70%;
+    layer: overlay;
+}
+
+#help-container {
+    width: 80;
+    height: 90%;
+    max-height: 40;
+    background: #282a36;
+    border: heavy #ff79c6;
+    padding: 2;
+}
+
+#help-title {
+    height: 3;
+    background: #ff79c6;
+    color: #282a36;
+    text-style: bold;
+    content-align: center middle;
+    margin: -2 -2 2 -2;
+}
+
+#help-content {
+    height: 1fr;
+    overflow-y: auto;
+    padding: 1;
+}
+
+.help-section {
+    margin: 1 0;
+}
+
+.help-section-title {
+    color: #bd93f9;
+    text-style: bold;
+    margin: 1 0;
+}
+
+.help-keybind {
+    color: #ffb86c;
+    text-style: bold;
+    background: #3d3124;
+    padding: 0 1;
+}
+
+/* ----------------------------------------------------------------------------
+   NOTIFICATIONS & TOASTS
+   ---------------------------------------------------------------------------- */
+.notification {
+    width: 50;
+    height: auto;
+    padding: 1 2;
+    background: #44475a;
+    border-left: wide #bd93f9;
+    margin: 1;
+}
+
+.notification.-success {
+    border-left: wide #50fa7b;
+    background: #263129;
+}
+
+.notification.-warning {
+    border-left: wide #ffb86c;
+    background: #3d3124;
+}
+
+.notification.-error {
+    border-left: wide #ff5555;
+    background: #3d2328;
+}
+
+.notification.-info {
+    border-left: wide #8be9fd;
+    background: #243035;
+}
+
+/* ----------------------------------------------------------------------------
+   DATA TABLE / GRID
+   ---------------------------------------------------------------------------- */
+DataTable {
+    background: #282a36;
+    border: tall #44475a;
+}
+
+DataTable > .datatable--header {
+    background: #44475a;
+    color: #bd93f9;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #44475a;
+    color: #f8f8f2;
+}
+
+DataTable > .datatable--hover {
+    background: #44475a;
+}
+
+DataTable:focus > .datatable--cursor {
+    background: #383a4a;
+    color: #8be9fd;
+}
+
+/* ----------------------------------------------------------------------------
+   TABS
+   ---------------------------------------------------------------------------- */
+Tabs {
+    height: auto;
+}
+
+Tabs TabPane {
+    background: #282a36;
+    padding: 1;
+}
+
+Tabs .tabs--tabs {
+    background: #44475a;
+}
+
+Tabs Tab {
+    background: transparent;
+    color: #6272a4;
+    padding: 1 2;
+}
+
+Tabs Tab:hover {
+    background: #44475a;
+    color: #f8f8f2;
+}
+
+Tabs Tab.-active {
+    background: #282a36;
+    color: #bd93f9;
+    text-style: bold;
+}
+
+/* ----------------------------------------------------------------------------
+   SCROLLBARS
+   ---------------------------------------------------------------------------- */
+ScrollbarVertical {
+    background: #282a36;
+    color: #44475a;
+}
+
+ScrollbarVertical:hover {
+    background: #44475a;
+    color: #6272a4;
+}
+
+ScrollbarVertical ScrollbarThumb {
+    background: #44475a;
+}
+
+ScrollbarVertical ScrollbarThumb:hover {
+    background: #6272a4;
+}
+
+ScrollbarHorizontal {
+    background: #282a36;
+    color: #44475a;
+}
+
+ScrollbarHorizontal:hover {
+    background: #44475a;
+}
+
+/* ----------------------------------------------------------------------------
+   LOADING & PROGRESS
+   ---------------------------------------------------------------------------- */
+LoadingIndicator {
+    background: transparent;
+    color: #bd93f9;
+}
+
+ProgressBar {
+    height: 1;
+    background: #44475a;
+}
+
+ProgressBar Bar {
+    background: #bd93f9;
+    color: #282a36;
+}
+
+/* ----------------------------------------------------------------------------
+   UTILITY CLASSES
+   ---------------------------------------------------------------------------- */
+.text-primary {
+    color: #bd93f9;
+}
+
+.text-secondary {
+    color: #ff79c6;
+}
+
+.text-success {
+    color: #50fa7b;
+}
+
+.text-warning {
+    color: #ffb86c;
+}
+
+.text-error {
+    color: #ff5555;
+}
+
+.text-muted {
+    color: #6272a4;
+}
+
+.bg-surface {
+    background: #44475a;
+}
+
+.bg-elevated {
+    background: #44475a;
+}
+
+.border-primary {
+    border: tall #bd93f9;
+}
+
+.border-success {
+    border: tall #50fa7b;
+}
+
+.border-warning {
+    border: tall #ffb86c;
+}
+
+.border-error {
+    border: tall #ff5555;
+}
+
+/* ----------------------------------------------------------------------------
+   ANIMATIONS & TRANSITIONS
+   ---------------------------------------------------------------------------- */
+.fade-in {
+    opacity: 0;
+    transition: opacity 300ms;
+}
+
+.fade-in:hover {
+    opacity: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   ACCESSIBILITY & FOCUS STATES
+   ---------------------------------------------------------------------------- */
+*:focus {
+    text-style: bold;
+}
+
+/* High contrast support - applied via .high-contrast class */
+.high-contrast {
+    border: tall #ffffff;
+}
+
+.high-contrast .option-widget:focus-within {
+    border: heavy #ffffff;
+}

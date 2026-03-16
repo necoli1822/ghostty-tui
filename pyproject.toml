@@ -1,0 +1,94 @@
+[project]
+name = "ghostty-tui"
+version = "0.1.0"
+description = "A terminal UI for managing Ghostty terminal emulator settings"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Sunju Kim", email = "n.e.coli.1822@gmail.com"}
+]
+maintainers = [
+    {name = "Sunju Kim", email = "n.e.coli.1822@gmail.com"}
+]
+keywords = [
+    "ghostty",
+    "terminal",
+    "tui",
+    "settings",
+    "configuration",
+    "textual",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Terminals :: Terminal Emulators/X Terminals",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "textual>=0.89.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "textual-dev>=1.7",
+    "mypy>=1.13",
+    "ruff>=0.8",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage = "https://github.com/necoli1822/ghostty-tui"
+Documentation = "https://github.com/necoli1822/ghostty-tui#readme"
+Repository = "https://github.com/necoli1822/ghostty-tui.git"
+Issues = "https://github.com/necoli1822/ghostty-tui/issues"
+Changelog = "https://github.com/necoli1822/ghostty-tui/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ghostty-tui = "ghostty_tui.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghostty_tui"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
